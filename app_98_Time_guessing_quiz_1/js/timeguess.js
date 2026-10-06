@@ -50,6 +50,7 @@ btn_start.addEventListener(
 
     // ボタンをタイマー"動作中"状態とする
     setButtonStateRunning();
+
     startTime = Date.now();
     countUp();
   },
@@ -64,7 +65,9 @@ btn_stop.addEventListener(
   function () {
     // タイマーを"停止中"状態とする
     setButtonStateStopped();
+
     clearTimeout(timeoutid); //setTimeout()でセットしたタイマーを解除する際に使用
+
     stopTime = Date.now() - startTime;
 
     // 設定した秒数台でストップできた場合
@@ -104,14 +107,18 @@ btn_reset.addEventListener(
 
     // ボタンを"初期"状態とする
     setButtonStateInitial();
+
     timer.textContent = "00:00.000";
     stopTime = 0;
 
     // 花火を消す
     document.body.classList.remove("fireworks");
 
+    // 画面を初期状態に戻してから
     // ストップする秒数をもう一度入力
-    setTargetSecond();
+    setTimeout(function () {
+      setTargetSecond();
+    }, 100);
   },
   false
 );
@@ -138,6 +145,7 @@ function setButtonStateInitial() {
   btn_start.classList.remove("js-inactive");
   btn_stop.classList.add("js-inactive");
   btn_reset.classList.add("js-inactive");
+
   btn_start.classList.remove("js-unclickable");
   btn_stop.classList.add("js-unclickable");
   btn_reset.classList.add("js-unclickable");
@@ -146,9 +154,11 @@ function setButtonStateInitial() {
 // 状態:タイマー動作中
 function setButtonStateRunning() {
   timer.classList.add("timer-fontColor_hidden"); //時間を見えなくする
+
   btn_start.classList.add("js-inactive"); // 非活性
   btn_stop.classList.remove("js-inactive"); // 活性
   btn_reset.classList.add("js-inactive"); // 非活性
+
   btn_start.classList.add("js-unclickable");
   btn_stop.classList.remove("js-unclickable");
   btn_reset.classList.add("js-unclickable");
@@ -158,9 +168,11 @@ function setButtonStateRunning() {
 function setButtonStateStopped() {
   timer.classList.remove("timer-fontColor_hidden"); //時間を見えるようにする
   timer.classList.add("timer_appear"); //時間をゆっくり表示
+
   btn_start.classList.add("js-inactive"); // 非活性
   btn_stop.classList.add("js-inactive"); // 非活性
   btn_reset.classList.remove("js-inactive"); // 活性
+
   btn_start.classList.add("js-unclickable");
   btn_stop.classList.add("js-unclickable");
   btn_reset.classList.remove("js-unclickable");
