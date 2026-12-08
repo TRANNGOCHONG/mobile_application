@@ -1,0 +1,303 @@
+@charset "utf-8";
+
+html {
+  /* ブラウザのデフォルトが16px */
+  /* 1emが10pxになるように調整 */
+  font-size: 62.5%;
+}
+
+body {
+  line-height: 1.5;
+  font-size: 1.6rem;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", Meiryo, sans-serif;
+  text-align: center;
+
+  /* Additional Point：背景画像の変更 */
+  background-image: linear-gradient(
+      135deg,
+      rgba(0, 30, 70, 0.5),
+      rgba(0, 180, 180, 0.3)
+    ),
+    url(../img/background1.jpg);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+header,
+main,
+footer,
+h1,
+h2,
+h3,
+p,
+div,
+table,
+.field,
+.btn-area,
+.filler01 {
+  margin: 0.5em 0em 0em 0em;
+  padding: 0.1em;
+}
+
+th,
+td {
+  line-height: 1.2em;
+  padding: 0.1em;
+}
+
+/*******************************************************/
+/* 見出し                                              */
+/*******************************************************/
+
+h1 {
+  color: rgb(165, 243, 243);
+  text-shadow: 2px 2px 5px #333;
+}
+
+h2 {
+  color: rgb(223, 21, 21);
+  font-weight: 1000;
+  text-shadow: 1px 1px 3px white;
+}
+
+/*******************************************************/
+/* メイン                                              */
+/*******************************************************/
+
+/* KEY 入力エリア */
+.field01 {
+  position: relative;
+  height: 5em;
+}
+
+/* MEMO 入力エリア */
+.field02 {
+  position: relative;
+  height: 10em;
+}
+
+/* ラベル */
+label {
+  position: absolute;
+  left: 0.5em;
+  color: rgb(221, 15, 60);
+  font-weight: 1000;
+}
+
+/*******************************************************/
+/* 必須マーク                                          */
+/*******************************************************/
+
+label::after {
+  margin-left: 1em;
+  padding: 0px 6px 0px 6px;
+  border-radius: 4px;
+  font-size: 0.6em;
+  color: white;
+  background-color: #c44;
+  content: "必須";
+}
+
+/*******************************************************/
+/* テキストエリア                                      */
+/*******************************************************/
+
+textarea {
+  position: absolute;
+  top: 2em;
+  left: 3em;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid #46aef7;
+  border-radius: 5px;
+  padding: 5px;
+  box-sizing: border-box;
+  max-width: 90%;
+}
+
+textarea::placeholder {
+  color: #46aef7;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: rgb(26, 212, 212);
+  box-shadow: 0 0 8px rgb(26, 212, 212);
+}
+
+/*******************************************************/
+/* ボタン                                              */
+/*******************************************************/
+
+.btn-area {
+  margin-left: 3em;
+  text-align: left;
+}
+
+#save,
+#select,
+#del,
+#allClear {
+  padding: 0.5em;
+  border-radius: 0.3em;
+  color: whitesmoke;
+  font-size: 1em;
+  background: rgb(26, 212, 212);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Additional Point：ボタンのホバー効果 */
+#save:hover,
+#select:hover,
+#del:hover,
+#allClear:hover {
+  background: rgb(0, 155, 180);
+  transform: scale(1.05);
+}
+
+/*******************************************************/
+/* テーブル                                            */
+/*******************************************************/
+
+table {
+  table-layout: fixed;
+  width: 80%;
+  margin-left: 3em;
+  border-collapse: collapse;
+  opacity: 0.9;
+}
+
+table th {
+  background: grey;
+}
+
+table th,
+table td {
+  padding: 0.5em 0;
+  border: solid 0.1em #fff;
+  color: white;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+table tr {
+  background: #46aef7;
+}
+
+/* テーブルのホバー効果 */
+table tbody tr:hover {
+  background: #2186ce;
+}
+
+/* 選択・削除 */
+.width10 {
+  width: 10%;
+}
+
+/* キー */
+.width30 {
+  width: 30%;
+}
+
+/* メモ */
+.width60 {
+  width: 60%;
+}
+
+/*******************************************************/
+/* version-up5                                         */
+/*******************************************************/
+
+.width50 {
+  width: 50%;
+}
+
+/* ごみ箱アイコン */
+.trash {
+  width: 32px;
+  height: 32px;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* ごみ箱アイコンのホバー効果 */
+.trash:hover {
+  opacity: 0.7;
+}
+
+/*******************************************************/
+/* レスポンシブ対応                                    */
+/*******************************************************/
+
+@media screen and (max-width: 480px) {
+  label {
+    left: 0.1em;
+  }
+
+  textarea {
+    left: 0.1em;
+  }
+
+  .btn-area {
+    margin-left: 0.1em;
+  }
+
+  table {
+    width: 100%;
+    margin-left: 0.1em;
+  }
+
+  .trash {
+    font-size: 16px;
+    padding: 1px;
+  }
+}
+
+/*******************************************************/
+/* backボタン                                          */
+/*******************************************************/
+
+.back {
+  text-align: left;
+}
+
+#btn99 {
+  padding: 0.5em;
+  border-radius: 0.3em;
+  color: whitesmoke;
+  font-size: 1.5em;
+  background: rgb(26, 212, 212);
+  cursor: pointer;
+}
+
+/*******************************************************/
+/* SweetAlert2                                         */
+/*******************************************************/
+
+.swal2-title,
+.swal2-content {
+  color: rgb(80, 80, 80) !important;
+  font-weight: bold !important;
+}
+
+/* Additional Point：ポップアップのデザイン */
+
+.swal2-popup {
+  border-radius: 15px !important;
+}
+
+.swal2-confirm,
+.swal2-cancel {
+  border-radius: 8px !important;
+}
+
+.swal2-content {
+  white-space: pre-line;
+}
